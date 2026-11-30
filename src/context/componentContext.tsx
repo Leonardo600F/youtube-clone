@@ -1,9 +1,29 @@
-import { createContext, useState } from "react";
+import { createContext, useState, type ReactNode } from "react";
 
-export const ComponentContext = createContext({} as any);
+interface ComponentContextType {
+    openMenu: boolean;
+    setOpenMenu: React.Dispatch<React.SetStateAction<boolean>>;
 
-export const ComponentStorage = ({ children }: any) => {
-    
+    openButton: boolean;
+    setOpenButton: React.Dispatch<React.SetStateAction<boolean>>;
+
+    openShorts: boolean;
+    setOpenShorts: React.Dispatch<React.SetStateAction<boolean>>;
+
+    openPosts: boolean;
+    setOpenPosts: React.Dispatch<React.SetStateAction<boolean>>;
+
+    openBar: boolean;
+    setOpenBar: React.Dispatch<React.SetStateAction<boolean>>;
+
+    isFocused: boolean;
+    setIsFocused: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export const ComponentContext = createContext<ComponentContextType | null>(null);
+
+export const ComponentStorage = ({ children }: { children: ReactNode }) => {
+
     const [openMenu, setOpenMenu] = useState(false);
     const [openButton, setOpenButton] = useState(true);
     const [openShorts, setOpenShorts] = useState(true);
@@ -11,16 +31,16 @@ export const ComponentStorage = ({ children }: any) => {
     const [openBar, setOpenBar] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
 
-return (
-    <ComponentContext.Provider value={{
-        openMenu, setOpenMenu,
-        openButton, setOpenButton,
-        openShorts, setOpenShorts,
-        openPosts, setOpenPosts,
-        openBar, setOpenBar,
-        isFocused, setIsFocused
-    }}>
-    {children}
-    </ComponentContext.Provider>
-)
+    return (
+        <ComponentContext.Provider value={{
+            openMenu, setOpenMenu,
+            openButton, setOpenButton,
+            openShorts, setOpenShorts,
+            openPosts, setOpenPosts,
+            openBar, setOpenBar,
+            isFocused, setIsFocused
+        }}>
+            {children}
+        </ComponentContext.Provider>
+    )
 }
