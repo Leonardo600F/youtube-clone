@@ -1,4 +1,4 @@
-import { createContext, useState, type ReactNode } from "react";
+import { createContext, useState, useContext, type ReactNode } from "react";
 
 interface ComponentContextType {
     openMenu: boolean;
@@ -21,6 +21,18 @@ interface ComponentContextType {
 }
 
 export const ComponentContext = createContext<ComponentContextType | null>(null);
+
+export const useComponentContext = () => {
+    const context = useContext(ComponentContext);
+
+    if (!context) {
+        throw new Error(
+            "useComponentContext deve ser utilizado dentro de ComponentStorage"
+        );
+    }
+
+    return context;
+};
 
 export const ComponentStorage = ({ children }: { children: ReactNode }) => {
 

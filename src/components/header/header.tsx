@@ -1,4 +1,5 @@
-import { useContext, useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
+import { useComponentContext } from "../../context/componentContext";
 
 import ReactDOM from "react-dom";
 
@@ -68,7 +69,7 @@ export default function Header() {
 
     const { login, logOut, user, openDropDownMenu, setOpenDropDownMenu, dropDownPosition } = useUser();
 
-    const { openMenu, setOpenMenu, openBar, setOpenBar } = useContext(ComponentContext);
+    const { openMenu, setOpenMenu, openBar, setOpenBar } = useComponentContext();
 
     const { setSearch } = useSearchContext();
 
