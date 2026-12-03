@@ -31,10 +31,10 @@ import {
 
 } from "./responsiveMenu-style";
 
-import { useContext, useEffect } from "react";
+import { useEffect } from "react";
 import { useUser } from "../../context/userContext";
 import { useCategoryContext } from "../../context/searchCategories";
-import { ComponentContext } from "../../context/componentContext";
+import { useComponentContext } from "../../context/componentContext";
 import { useNavigate, Link } from "react-router-dom";
 
 import LoginIcon from "../../assets/icon-login.png";
@@ -86,7 +86,7 @@ import LinkedIn from '../../assets/icon-linkedin.png';
 export default function ResponsiveMenu() {
 
     const { login } = useUser();
-    const { openMenu, setOpenMenu } = useContext(ComponentContext);
+    const { openMenu, setOpenMenu } = useComponentContext();
     const { setCategoryId } = useCategoryContext();
 
     const navigate = useNavigate();

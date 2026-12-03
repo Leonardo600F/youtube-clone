@@ -1,17 +1,13 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 
 interface CategoryContextData {
   categoryId: string;
   setCategoryId: (id: string) => void;
 }
 
-interface CategoryContextProps {
-  children: React.ReactNode;
-}
+const CategoryContext = createContext<CategoryContextData | null>(null);
 
-const CategoryContext = createContext<CategoryContextData>({} as CategoryContextData);
-
-export const CategoryProvider: React.FC<CategoryContextProps> = ({ children }) => {
+export const CategoryProvider = ({ children }: { children: ReactNode }) => {
   const [categoryId, setCategoryId] = useState('0');
 
   return (
@@ -22,5 +18,13 @@ export const CategoryProvider: React.FC<CategoryContextProps> = ({ children }) =
 };
 
 export function useCategoryContext() {
-  return useContext(CategoryContext);
+  const context = useContext(CategoryContext);
+
+  if (!context) {
+    throw new Error(
+      "useCategoryContext deve ser utilizado dentro do CategoryProvider"
+    );
+  }
+
+  return context;
 }

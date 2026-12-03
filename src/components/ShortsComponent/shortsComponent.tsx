@@ -1,11 +1,10 @@
-import { useContext } from "react"
-import { ComponentContext } from "../../context/componentContext";
+import { useComponentContext } from "../../context/componentContext";
 import { BannerContainer, Container, ImageBanner, TitleContainer, TextContainer, Title, TextCard } from "./shortsComponent-style";
 
 
 export default function ShortsComponent({ shortsVideo }: any) {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
 
     return (
         <Container openMenu={openMenu}>

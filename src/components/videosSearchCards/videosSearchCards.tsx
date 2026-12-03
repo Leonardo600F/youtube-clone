@@ -1,6 +1,5 @@
-import { useContext } from "react";
 import { Container, Banner, TitleContainer, TextContainer, Title, TextCard, ChannelContainer, ChannelImage, ResponsiveChannelTitle, ChannelDetails, ResponsiveChannelDetails, DescriptionContainer, ResponsiveTextCard } from "./videosSearchCards-styles";
-import { ComponentContext } from "../../context/componentContext";
+import { useComponentContext } from "../../context/componentContext";
 
 interface Props {
     title: string;
@@ -14,7 +13,7 @@ interface Props {
 
 export default function VideosSearchCards(props: Props) {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
 
     return (
         <Container openMenu={openMenu}>

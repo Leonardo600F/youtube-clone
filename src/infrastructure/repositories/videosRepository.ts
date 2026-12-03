@@ -2,7 +2,7 @@ import axios from "axios";
 import api from "../../api";
 import { AppError } from "../../domain/errors/AppError";
 import type { Video } from "../../domain/entities/Video";
-import type { InterfaceVideosRepository } from "../../domain/repositories/InterfaceVideosRepository";
+import type { InterfaceVideosRepository } from "../../application/repositories/InterfaceVideosRepository";
 
 export interface CreateVideoResponse { message: string; }
 

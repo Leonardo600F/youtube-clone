@@ -1,5 +1,5 @@
-import { useContext, useState, useEffect, useMemo } from "react";
-import { ComponentContext } from "../../../context/componentContext";
+import { useState, useEffect, useMemo } from "react";
+import { useComponentContext } from "../../../context/componentContext";
 import { useCategoryContext } from "../../../context/searchCategories";
 
 import {
@@ -11,7 +11,7 @@ import {
 
 export default function Categories() {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
     const { setCategoryId } = useCategoryContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 

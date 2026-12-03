@@ -1,5 +1,5 @@
 import type { Video } from "../../domain/entities/Video";
-import type { InterfaceVideosRepository } from "../../domain/repositories/InterfaceVideosRepository";
+import type { InterfaceVideosRepository } from "../repositories/InterfaceVideosRepository";
 
 export class GetVideosUseCase {
     constructor(private videosRepository: InterfaceVideosRepository) { }

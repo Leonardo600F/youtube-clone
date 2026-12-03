@@ -1,4 +1,4 @@
-import type { InterfaceUsersRepository } from "../../domain/repositories/InterfaceUsersRepository";
+import type { InterfaceUsersRepository } from "../repositories/InterfaceUsersRepository";
 import type { User } from "../../domain/entities/User";
 
 export class GetUserUseCase {

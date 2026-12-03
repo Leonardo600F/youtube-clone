@@ -1,7 +1,7 @@
 import axios from "axios";
 import { AppError } from "../../domain/errors/AppError";
 import api from "../../api";
-import type { InterfaceUsersRepository } from "../../domain/repositories/InterfaceUsersRepository";
+import type { InterfaceUsersRepository } from "../../application/repositories/InterfaceUsersRepository";
 import type { User } from "../../domain/entities/User";
 
 export interface SignInResponse { token: string; }

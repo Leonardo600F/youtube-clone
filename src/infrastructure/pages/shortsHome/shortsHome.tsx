@@ -1,5 +1,5 @@
-import { useContext, useState, useEffect, useMemo } from "react";
-import { ComponentContext } from "../../../context/componentContext";
+import { useState, useEffect, useMemo } from "react";
+import { useComponentContext } from "../../../context/componentContext";
 
 import {
     Container,
@@ -66,7 +66,7 @@ const shortsVideo = [{
 ];
 
 export default function ShortsHome() {
-    const { openButton, openMenu, openShorts, setOpenShorts } = useContext(ComponentContext);
+    const { openButton, openMenu, openShorts, setOpenShorts } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
     useEffect(() => {

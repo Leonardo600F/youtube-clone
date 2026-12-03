@@ -1,4 +1,4 @@
-import type { Video } from "../entities/Video";
+import type { Video } from "../../domain/entities/Video";
 
 export interface InterfaceVideosRepository {
     getVideos(

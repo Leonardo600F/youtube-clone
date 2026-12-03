@@ -1,5 +1,4 @@
-import { useContext } from "react";
-import { ComponentContext } from "../../context/componentContext";
+import { useComponentContext } from "../../context/componentContext";
 import {
     Container,
     BannerContainer,
@@ -22,7 +21,7 @@ interface Props {
 
 export default function VideosCardsComponent(props: Props) {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
 
     return (
         <Container openMenu={openMenu}>

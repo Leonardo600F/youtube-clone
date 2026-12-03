@@ -16,8 +16,8 @@ import {
 
 import PostsComponents from '../../../components/PostsComponents/posts';
 import SecondPostsComponents from '../../../components/PostsComponents/SecondPostsComponents/secondPosts';
-import { useState, useContext, useEffect, useMemo } from 'react';
-import { ComponentContext } from '../../../context/componentContext';
+import { useState, useEffect, useMemo } from 'react';
+import { useComponentContext } from "../../../context/componentContext";
 
 import NarventIcon from '../../../assets/avatar-narvent.png';
 import JetRockzIcon from '../../../assets/avatar-jetrockz.png';
@@ -230,7 +230,7 @@ const secondPosts = [
 
 export default function PostsHome() {
 
-    const { openPosts, setOpenPosts } = useContext(ComponentContext);
+    const { openPosts, setOpenPosts } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
     useEffect(() => {

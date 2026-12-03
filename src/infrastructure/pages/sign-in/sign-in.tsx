@@ -1,7 +1,7 @@
-import { useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../../../context/userContext";
-import { ComponentContext } from "../../../context/componentContext";
+import { useComponentContext } from "../../../context/componentContext";
 import GoogleIcon from '../../../assets/icon-google.png';
 import ExclamationIcon from '../../../assets/icon-exclamation.png';
 
@@ -34,7 +34,7 @@ import {
 export default function SignIn() {
 
     const { email, setEmail, password, setPassword, showPassword, setShowPassword, handleLogin } = useUser();
-    const { isFocused, setIsFocused } = useContext(ComponentContext);
+    const { isFocused, setIsFocused } = useComponentContext();
 
     const [validEmail, setValidEmail] = useState(true);
     const [formatEmailValid, setFormatEmailValid] = useState(true);

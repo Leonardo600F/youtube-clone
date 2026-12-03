@@ -1,6 +1,6 @@
-import { useContext, useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useUser } from '../../../context/userContext'
-import { ComponentContext } from "../../../context/componentContext";
+import { useComponentContext } from "../../../context/componentContext";
 import { getTimeDifference } from "../../../utils/getTimeDifference";
 import type { Video } from "../../../domain/entities/Video";
 import YourVideosCards from "../../../components/yourVideosCards/yourVideosCards";
@@ -36,7 +36,7 @@ import CloseIcon from "../../../assets/icon-close.png";
 
 export default function YourVideos() {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
     const { user, userVideos, createVideos } = useUser();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 

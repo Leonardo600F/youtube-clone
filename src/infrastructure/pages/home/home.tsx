@@ -1,8 +1,8 @@
 import axios from "axios";
 import moment from "moment";
 import { Container, MainContainer } from './home-style';
-import { useState, useEffect, useContext, useMemo } from "react";
-import { ComponentContext } from "../../../context/componentContext";
+import { useState, useEffect, useMemo } from "react";
+import { useComponentContext } from "../../../context/componentContext";
 import { useCategoryContext } from "../../../context/searchCategories";
 import Menu from "../../../components/menu/menu";
 import ResponsiveMenu from "../../../components/responsiveMenu/responsiveMenu";
@@ -13,7 +13,7 @@ import PostsHome from "../PostsHome/postsHome";
 
 export default function Home() {
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
     interface Videos {

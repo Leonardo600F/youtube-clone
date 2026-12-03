@@ -1,5 +1,4 @@
-import { useContext } from "react";
-import { ComponentContext } from "../../../context/componentContext";
+import { useComponentContext } from "../../../context/componentContext";
 import {
     Container,
     PostBannerContainer,
@@ -21,7 +20,7 @@ import {
 } from "./secondPosts-style";
 
 export default function SecondPostsComponents({ secondPosts }: any) {
-    const { openMenu, openPosts } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
 
     return (
         <Container openMenu={openMenu}>

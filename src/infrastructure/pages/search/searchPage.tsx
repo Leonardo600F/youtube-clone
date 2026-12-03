@@ -1,8 +1,8 @@
 import axios from "axios";
 import moment from "moment";
 import VideosSearchCards from "../../../components/videosSearchCards/videosSearchCards";
-import { useState, useEffect, useContext, useMemo } from "react";
-import { ComponentContext } from "../../../context/componentContext";
+import { useState, useEffect, useMemo } from "react";
+import { useComponentContext } from "../../../context/componentContext";
 import { useSearchContext } from "../../../context/searchContext";
 import { Container, SearchContainer } from "./searchPage-style";
 import Menu from "../../../components/menu/menu";
@@ -22,7 +22,7 @@ export default function SearchPage() {
         }
     }
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
     const { search, setSearch } = useSearchContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 

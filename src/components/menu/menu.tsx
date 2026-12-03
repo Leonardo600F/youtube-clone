@@ -75,10 +75,9 @@ import GitHub from '../../assets/icon-github.png';
 import VerifyIcon from '../../assets/icon-verify.png';
 import LinkedIn from '../../assets/icon-linkedin.png';
 
-import { useContext } from "react";
 import { useUser } from "../../context/userContext";
 import { useCategoryContext } from "../../context/searchCategories";
-import { ComponentContext } from "../../context/componentContext";
+import { useComponentContext } from "../../context/componentContext";
 
 const youItem = [
 
@@ -147,7 +146,7 @@ export default function Menu() {
 
     const { login } = useUser();
 
-    const { openMenu } = useContext(ComponentContext);
+    const { openMenu } = useComponentContext();
 
     const { setCategoryId } = useCategoryContext();
 
