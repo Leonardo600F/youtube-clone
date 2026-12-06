@@ -1,18 +1,14 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 
 interface SearchContextData {
   search: string;
   setSearch: (inputValue: string) => void;
 }
 
-interface SearchContextProps {
-  children: React.ReactNode;
-}
+const SearchContext = createContext<SearchContextData | null>(null);
 
-const SearchContext = createContext<SearchContextData>({} as SearchContextData);
-
-export const SearchProvider: React.FC<SearchContextProps> = ({ children }) => {
+export const SearchProvider = ({ children }: { children: ReactNode }) => {
   const [search, setSearch] = useState(
     () => localStorage.getItem('searchTerm') || ''
   );
@@ -25,5 +21,13 @@ export const SearchProvider: React.FC<SearchContextProps> = ({ children }) => {
 };
 
 export function useSearchContext() {
-  return useContext(SearchContext);
+  const context = useContext(SearchContext);
+
+  if (!context) {
+    throw new Error(
+      "useSearchContext deve ser utilizado dentro de SearchProvider"
+    );
+  }
+
+  return context;
 }
