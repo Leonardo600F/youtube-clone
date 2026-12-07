@@ -8,6 +8,22 @@ import {
     SliderContent
 } from "./categories-style";
 
+const categoryButtons = [
+    { name: 'Tudo', id: '0' },
+    { name: 'Games', id: '20' },
+    { name: 'Futebol', id: '17' },
+    { name: 'Entretenimento', id: '24' },
+    { name: 'Música', id: '10' },
+    { name: 'Automóveis e veículos', id: '2' },
+    { name: 'Animais e pets', id: '15' },
+    { name: 'Notícias e política', id: '25' },
+    { name: 'Comédia', id: '23' },
+    { name: 'Shorts', id: '26' },
+    { name: 'Infantil', id: '1' },
+    { name: 'Vida a dois', id: '22' },
+    { name: 'Documentários', id: '26' }
+];
+
 
 export default function Categories() {
 
@@ -24,24 +40,6 @@ export default function Categories() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const [sliderPosition, setSliderPosition] = useState(0);
-
-    const categoryButtons = [
-        { name: 'Tudo', id: '0' },
-        { name: 'Games', id: '20' },
-        { name: 'Futebol', id: '17' },
-        { name: 'Entretenimento', id: '24' },
-        { name: 'Música', id: '10' },
-        { name: 'Automóveis e veículos', id: '2' },
-        { name: 'Animais e pets', id: '15' },
-        { name: 'Notícias e política', id: '25' },
-        { name: 'Comédia', id: '23' },
-        { name: 'Shorts', id: '26' },
-        { name: 'Infantil', id: '1' },
-        { name: 'Vida a dois', id: '22' },
-        { name: 'Documentários', id: '26' }
-    ];
-
     const displayCategories = useMemo(() => {
         if (windowWidth <= 336) return categoryButtons.slice(0, 3);
         if (windowWidth <= 403) return categoryButtons.slice(0, 4);
@@ -54,7 +52,7 @@ export default function Categories() {
         if (windowWidth <= 1320) return categoryButtons.slice(0, 11);
         if (windowWidth <= 1451) return categoryButtons.slice(0, 12);
         return categoryButtons;
-    }, [windowWidth, categoryButtons]);
+    }, [windowWidth]);
 
     function searchCategory(id: string) {
         setCategoryId(id)
@@ -65,8 +63,14 @@ export default function Categories() {
 
         <Container openMenu={openMenu}>
             <SliderContent>
-                {displayCategories.map((button, index) => (
-                    <Button openMenu={openMenu} onClick={() => searchCategory(button.id)} key={index}>{button.name}</Button>
+                {displayCategories.map((button) => (
+                    <Button
+                        openMenu={openMenu}
+                        onClick={() => searchCategory(button.id)}
+                        key={button.name}
+                    >
+                        {button.name}
+                    </Button>
                 ))}
             </SliderContent>
         </Container>
