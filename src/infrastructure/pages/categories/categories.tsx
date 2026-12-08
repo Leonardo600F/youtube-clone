@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { useComponentContext } from "../../../context/componentContext";
 import { useCategoryContext } from "../../../context/searchCategories";
 
@@ -40,7 +40,7 @@ export default function Categories() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const displayCategories = useMemo(() => {
+    const displayCategories = (() => {
         if (windowWidth <= 336) return categoryButtons.slice(0, 3);
         if (windowWidth <= 403) return categoryButtons.slice(0, 4);
         if (windowWidth <= 615) return categoryButtons.slice(0, 5);
@@ -51,12 +51,9 @@ export default function Categories() {
         if (windowWidth <= 1232) return categoryButtons.slice(0, 10);
         if (windowWidth <= 1320) return categoryButtons.slice(0, 11);
         if (windowWidth <= 1451) return categoryButtons.slice(0, 12);
-        return categoryButtons;
-    }, [windowWidth]);
 
-    function searchCategory(id: string) {
-        setCategoryId(id)
-    }
+        return categoryButtons;
+    })();
 
 
     return (
@@ -66,7 +63,7 @@ export default function Categories() {
                 {displayCategories.map((button) => (
                     <Button
                         openMenu={openMenu}
-                        onClick={() => searchCategory(button.id)}
+                        onClick={() => setCategoryId(button.id)}
                         key={button.name}
                     >
                         {button.name}
