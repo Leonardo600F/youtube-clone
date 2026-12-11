@@ -3,6 +3,7 @@ import api from "../../api";
 import { AppError } from "../../domain/errors/AppError";
 import type { Video } from "../../domain/entities/Video";
 import type { InterfaceVideosRepository } from "../../application/repositories/InterfaceVideosRepository";
+import type { YouTubeVideoDTO } from "../../application/dtos/YouTubeVideoDTO";
 
 export interface CreateVideoResponse { message: string; }
 
@@ -95,6 +96,26 @@ export class VideosRepository implements InterfaceVideosRepository {
 
                 throw new AppError(message, statusCode);
             }
+            throw error;
+        }
+    }
+
+    async getPopularVideos(categoryId: string): Promise<YouTubeVideoDTO[]> {
+        try {
+            const response = await api.get<{ items: YouTubeVideoDTO[] }>(
+                `/youtube/videos?categoryId=${categoryId}`
+            );
+
+            return response.data.items;
+        } catch (error: unknown) {
+            if (axios.isAxiosError(error)) {
+                const message = error.response?.data?.error ||
+                    "Não foi possível buscar os vídeos populares.";
+                const statusCode = error.response?.status;
+
+                throw new AppError(message, statusCode);
+            }
+
             throw error;
         }
     }

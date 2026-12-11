@@ -1,4 +1,5 @@
 import type { Video } from "../../domain/entities/Video";
+import type { YouTubeVideoDTO } from "../dtos/YouTubeVideoDTO";
 
 export interface InterfaceVideosRepository {
     getVideos(
@@ -19,4 +20,6 @@ export interface InterfaceVideosRepository {
         token: string,
         video_id: string
     ): Promise<{ message: string }>;
+
+    getPopularVideos(categoryId: string): Promise<YouTubeVideoDTO[]>;
 }
