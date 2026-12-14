@@ -110,7 +110,7 @@ export class VideosRepository implements InterfaceVideosRepository {
         } catch (error: unknown) {
             if (axios.isAxiosError(error)) {
                 const message = error.response?.data?.error ||
-                    "Não foi possível buscar os vídeos populares.";
+                    "Não foi possível buscar os vídeos desta categoria.";
                 const statusCode = error.response?.status;
 
                 throw new AppError(message, statusCode);

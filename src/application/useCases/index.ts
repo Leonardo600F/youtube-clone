@@ -1,11 +1,11 @@
 import { UsersRepository } from "../../infrastructure/repositories/usersRepository";
 import { VideosRepository } from "../../infrastructure/repositories/videosRepository";
-import { CreateUserUseCase } from "./createUserUseCase";
-import { SignInUseCase } from "./signInUseCase";
-import { GetUserUseCase } from "./getUserUseCase";
-import { GetVideosUseCase } from "./getVideosUseCase";
+import { CreateUserUseCase } from "./CreateUserUseCase";
+import { SignInUseCase } from "./SignInUseCase";
+import { GetUserUseCase } from "./GetUserUseCase";
+import { GetVideosUseCase } from "./GetVideosUseCase";
 import { CreateVideoUseCase } from "./CreateVideoUseCase";
-import { DeleteVideosUseCase } from "./deleteVideoUseCase";
+import { DeleteVideosUseCase } from "./DeleteVideoUseCase";
 
 const usersRepository = new UsersRepository();
 const videosRepository = new VideosRepository();
