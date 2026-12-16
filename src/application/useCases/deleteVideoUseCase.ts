@@ -1,6 +1,6 @@
 import type { InterfaceVideosRepository } from "../repositories/InterfaceVideosRepository";
 
-export class DeleteVideosUseCase {
+export class DeleteVideoUseCase {
     constructor(private videosRepository: InterfaceVideosRepository) { }
 
     async execute(token: string, video_id: string): Promise<{ message: string }> {

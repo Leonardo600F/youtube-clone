@@ -1,9 +1,10 @@
-import axios from "axios";
 import moment from "moment";
 import { Container, MainContainer } from './home-style';
 import { useState, useEffect, useMemo } from "react";
 import { useComponentContext } from "../../../context/componentContext";
 import { useCategoryContext } from "../../../context/searchCategories";
+import type { YouTubeVideoDTO } from "../../../application/dtos/YouTubeVideoDTO";
+import { getCategoryVideosUseCase } from "../../../application/useCases";
 import Menu from "../../../components/menu/menu";
 import ResponsiveMenu from "../../../components/responsiveMenu/responsiveMenu";
 import Categories from "../categories/categories";
@@ -16,44 +17,19 @@ export default function Home() {
     const { openMenu } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
-    interface Videos {
-        id: string;
-        snippet: {
-            title: string;
-            thumbnails: {
-                high: {
-                    url: string;
-                }
-                maxres: {
-                    url: string;
-                }
-            }
-            channelTitle: string;
-            publishedAt: string;
-        },
-        statistics: {
-            viewCount: string;
-        }
-    }
-
-    const [videos, setVideos] = useState<Videos[]>([]);
+    const [videos, setVideos] = useState<YouTubeVideoDTO[]>([]);
     const { categoryId } = useCategoryContext()
 
     useEffect(() => {
-        load()
-    }, [categoryId])
-
-    async function load() {
-        try {
-            const resposta = await axios.get(
-                `http://localhost:4000/youtube/videos?categoryId=${categoryId}`
-            );
-
-            setVideos(resposta.data.items);
-        } catch (erro) {
-            console.log(erro);
+        async function load() {
+            try {
+                const videos = await getCategoryVideosUseCase.execute(categoryId);
+                setVideos(videos);
+            } catch (error) { console.log(error); }
         }
-    }
+
+        load();
+    }, [categoryId]);
 
     function formatViewCount(viewCount: number): string {
         if (viewCount >= 1000000) {
@@ -110,18 +86,9 @@ export default function Home() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const ResponsiveMenuApplication = useMemo(() => {
-        if (windowWidth >= 1313) {
-            return (
-                <Menu />
-            )
-        } else {
-            return (
-                <ResponsiveMenu />
-            )
-        }
-
-    }, [windowWidth])
+    const ResponsiveMenuApplication = windowWidth >= 1313
+        ? <Menu />
+        : <ResponsiveMenu />
 
     return (
         <>
@@ -132,7 +99,7 @@ export default function Home() {
                     {videos.map((video) => (
                         <VideosCardsComponent
                             title={video.snippet.title}
-                            thumbnail={video.snippet.thumbnails.maxres?.url || video.snippet.thumbnails.high?.url}
+                            thumbnail={video.snippet.thumbnails.maxres?.url ?? video.snippet.thumbnails.high?.url ?? ""}
                             channelImage={video.snippet.channelTitle.charAt(0).toUpperCase()}
                             channelName={video.snippet.channelTitle}
                             details={`${formatViewCount(Number(video.statistics.viewCount))} - ${getPublishedTime(video.snippet.publishedAt)}`}
