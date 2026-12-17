@@ -14,6 +14,8 @@ import PostsHome from "../PostsHome/postsHome";
 
 export default function Home() {
 
+    moment.locale("pt-br");
+
     const { openMenu } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
@@ -41,39 +43,24 @@ export default function Home() {
         }
     }
 
-    function getPublishedTime(publishedAt: string) {
-        const now = moment();
+    function getPublishedTime(publishedAt: string): string {
         const publishedTime = moment(publishedAt);
-        const diffDays = now.diff(publishedTime, 'days');
 
-        if (diffDays <= 0) {
-            return 'hoje';
-        } else if (diffDays === 1) {
-            return 'há 1 dia';
-        } else if (diffDays <= 7) {
-            return `${diffDays} dias`;
-        } else if (diffDays <= 30) {
-            const diffWeeks = Math.floor(diffDays / 7);
-            if (diffWeeks === 1) {
-                return 'há 1 semana';
-            } else {
-                return `${diffWeeks} semanas`;
-            }
-        } else if (diffDays <= 365) {
-            const diffMonths = Math.floor(diffDays / 30);
-            if (diffMonths === 1) {
-                return 'há 1 mês';
-            } else {
-                return `há ${diffMonths} meses`;
-            }
-        } else {
-            const diffYears = Math.floor(diffDays / 365);
-            if (diffYears === 1) {
-                return 'há 1 ano';
-            } else {
-                return `${diffYears} anos`;
-            }
+        if (!publishedTime.isValid()) {
+            return "data desconhecida";
         }
+
+        const now = moment();
+
+        if (publishedTime.isAfter(now)) {
+            return publishedTime.fromNow();
+        }
+
+        if (now.diff(publishedTime, "days") === 0) {
+            return "hoje";
+        }
+
+        return publishedTime.fromNow();
     }
 
 
