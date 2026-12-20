@@ -1,4 +1,5 @@
 import moment from "moment";
+import "moment/locale/pt-br.js";
 import { Container, MainContainer } from './home-style';
 import { useState, useEffect, useMemo } from "react";
 import { useComponentContext } from "../../../context/componentContext";
@@ -12,9 +13,9 @@ import VideosCardsComponent from "../../../components/VideosCardsComponents/vide
 import ShortsHome from "../shortsHome/shortsHome";
 import PostsHome from "../PostsHome/postsHome";
 
-export default function Home() {
+moment.locale("pt-br");
 
-    moment.locale("pt-br");
+export default function Home() {
 
     const { openMenu } = useComponentContext();
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -35,9 +36,13 @@ export default function Home() {
 
     function formatViewCount(viewCount: number): string {
         if (viewCount >= 1000000) {
-            return `${(viewCount / 1000000).toFixed(0)} mi de visualizações`;
+            return `${(viewCount / 1000000).toLocaleString("pt-BR", {
+                maximumFractionDigits: 1
+            })} mi de visualizações`;
         } else if (viewCount >= 1000) {
-            return `${(viewCount / 1000).toFixed(0)} mil visualizações`;
+            return `${(viewCount / 1000).toLocaleString("pt-BR", {
+                maximumFractionDigits: 1
+            })} mil visualizações`;
         } else {
             return `${viewCount} visualizações`;
         }
