@@ -14,6 +14,7 @@ import {
     ShowMoreIcon
 } from './postsHome-style';
 
+import type { Post } from '../../../components/PostsComponents/Post';
 import PostsComponents from '../../../components/PostsComponents/posts';
 import SecondPostsComponents from '../../../components/PostsComponents/SecondPostsComponents/secondPosts';
 import { useState, useEffect, useMemo } from 'react';
@@ -39,7 +40,7 @@ import OptionsIcon from "../../../assets/icon-options.png";
 import MoreIcon from '../../../assets/icon-down.png';
 import LessIcon from '../../../assets/icon-up.png';
 
-const posts = [
+const posts: Post[] = [
     {
         icone: <PostsPictureContainer alt="" src={JetRockzIcon} />,
         name: 'JetRockz Gaming • ',
@@ -132,7 +133,7 @@ const posts = [
     }
 ];
 
-const secondPosts = [
+const secondPosts: Post[] = [
     {
         icone: <PostsPictureContainer alt="" src={HayashiiIcon} />,
         name: 'Hayashii • ',
@@ -205,8 +206,7 @@ const secondPosts = [
         deslike: <DeslikeButtonIcon alt="" title="Não gostei" src={DeslikeIcon} />,
         share: <ShareButtonIcon alt="" title="Compartilhar" src={ShareIcon} />,
         comments: <CommentsButtonIcon alt="" src={CommentsIcon} />,
-        numbers: <CommentsNumberIcon>1</CommentsNumberIcon>,
-        secondCount: <CommentsNumberIcon>mil</CommentsNumberIcon>,
+        numbers: <CommentsNumberIcon>1 mil</CommentsNumberIcon>,
         options: <OptionsButtonIcon alt="" src={OptionsIcon} />
     },
 
@@ -271,8 +271,10 @@ export default function PostsHome() {
 
             {openPosts && (
                 <PostsContainer openPosts={openPosts}>
-                    {displaySecondPosts.map((secondPosts, index) => (
-                        <SecondPostsComponents key={`second-${secondPosts.name}-${index}`} secondPosts={secondPosts} />
+                    {displaySecondPosts.map((post) => (
+                        <SecondPostsComponents
+                            key={post.name}
+                            post={post} />
                     ))}
                 </PostsContainer>
             )}

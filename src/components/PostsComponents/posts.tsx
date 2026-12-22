@@ -1,3 +1,6 @@
+import type { Post } from './Post';
+import { useComponentContext } from '../../context/componentContext';
+
 import {
     Container,
     PostBannerContainer,
@@ -18,9 +21,7 @@ import {
     OptionsButtonContainer
 } from './posts-style';
 
-import { useComponentContext } from '../../context/componentContext';
-
-export default function PostsComponents({ post }: any) {
+export default function PostsComponents({ post }: { post: Post }) {
 
     const { openMenu } = useComponentContext();
 
@@ -56,5 +57,5 @@ export default function PostsComponents({ post }: any) {
                 </PostBanner>
             </PostBannerContainer>
         </Container>
-    )
+    );
 }

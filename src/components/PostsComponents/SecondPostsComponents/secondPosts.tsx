@@ -1,4 +1,6 @@
+import type { Post } from "../Post";
 import { useComponentContext } from "../../../context/componentContext";
+
 import {
     Container,
     PostBannerContainer,
@@ -19,37 +21,39 @@ import {
     OptionsButtonContainer
 } from "./secondPosts-style";
 
-export default function SecondPostsComponents({ secondPosts }: any) {
+export default function SecondPostsComponents({ post }: { post: Post }) {
+
     const { openMenu } = useComponentContext();
 
     return (
         <Container openMenu={openMenu}>
             <PostBannerContainer>
                 <PostBanner openMenu={openMenu}>
-                    <ChannelImage openMenu={openMenu}>
-                        {secondPosts.icone}
-                        <ChannelName>{secondPosts.name}</ChannelName>
-                        <PostTime>há {secondPosts.time} atrás</PostTime>
+
+                    <ChannelImage openMenu={openMenu}>{post.icone}
+                        <ChannelName>{post.name}</ChannelName>
+                        <PostTime>há {post.time} atrás</PostTime>
                     </ChannelImage>
 
-                    <PostText openMenu={openMenu}>{secondPosts.text}</PostText>
-                    <PostImage openMenu={openMenu} src={secondPosts.image} />
+                    <PostText openMenu={openMenu}>{post.text}</PostText>
+                    <PostImage openMenu={openMenu} src={post.image} />
 
                     <ButtonsContainer>
+
                         <PrimaryButtonsContainer openMenu={openMenu}>
-                            <LikeButtonContainer>{secondPosts.like}</LikeButtonContainer>
-                            <LikeViewerContainer>{secondPosts.viewer} {secondPosts.count}</LikeViewerContainer>
-                            <DeslikeButtonContainer >{secondPosts.deslike}</DeslikeButtonContainer>
+                            <LikeButtonContainer>{post.like}</LikeButtonContainer>
+                            <LikeViewerContainer>{post.viewer} {post.count}</LikeViewerContainer>
+                            <DeslikeButtonContainer>{post.deslike}</DeslikeButtonContainer>
                         </PrimaryButtonsContainer>
 
                         <SecondButtonsContainer>
-                            <ShareButtonContainer>{secondPosts.share}</ShareButtonContainer>
-                            <CommentsButtonContainer>
-                                {secondPosts.comments} {secondPosts.numbers} {secondPosts.secondCount}
-                            </CommentsButtonContainer>
-                            <OptionsButtonContainer>{secondPosts.options}</OptionsButtonContainer>
+                            <ShareButtonContainer>{post.share}</ShareButtonContainer>
+                            <CommentsButtonContainer>{post.comments} {post.numbers}</CommentsButtonContainer>
+                            <OptionsButtonContainer>{post.options}</OptionsButtonContainer>
                         </SecondButtonsContainer>
+
                     </ButtonsContainer>
+
                 </PostBanner>
             </PostBannerContainer>
         </Container>
