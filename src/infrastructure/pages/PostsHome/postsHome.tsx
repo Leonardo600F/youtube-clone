@@ -17,7 +17,7 @@ import {
 import type { Post } from '../../../components/PostsComponents/Post';
 import PostsComponents from '../../../components/PostsComponents/posts';
 import SecondPostsComponents from '../../../components/PostsComponents/SecondPostsComponents/secondPosts';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { useComponentContext } from "../../../context/componentContext";
 
 import NarventIcon from '../../../assets/avatar-narvent.png';
@@ -242,23 +242,20 @@ export default function PostsHome() {
         return () => window.removeEventListener('resize', handleResize);
     }, []);
 
-    const displayPosts = useMemo(() => {
-        if (windowWidth <= 586) return posts.slice(0, 2);
-        if (windowWidth <= 1062) return posts.slice(0, 2);
-        if (windowWidth <= 1576) return posts.slice(0, 3);
-        if (windowWidth <= 1920) return posts.slice(0, 4);
-        if (windowWidth <= 2100) return posts.slice(0, 5);
-        return posts;
-    }, [windowWidth, posts]);
+    const displayPosts =
+        windowWidth <= 1062 ? posts.slice(0, 2) :
+            windowWidth <= 1576 ? posts.slice(0, 3) :
+                windowWidth <= 1920 ? posts.slice(0, 4) :
+                    windowWidth <= 2100 ? posts.slice(0, 5) :
+                        posts;
 
-    const displaySecondPosts = useMemo(() => {
-        if (windowWidth <= 586) return secondPosts.slice(0, 0);
-        if (windowWidth <= 1062) return secondPosts.slice(0, 2);
-        if (windowWidth <= 1576) return secondPosts.slice(0, 3);
-        if (windowWidth <= 1920) return secondPosts.slice(0, 4);
-        if (windowWidth <= 2100) return secondPosts.slice(0, 5);
-        return secondPosts;
-    }, [windowWidth, secondPosts]);
+    const displaySecondPosts =
+        windowWidth <= 586 ? [] :
+            windowWidth <= 1062 ? secondPosts.slice(0, 2) :
+                windowWidth <= 1576 ? secondPosts.slice(0, 3) :
+                    windowWidth <= 1920 ? secondPosts.slice(0, 4) :
+                        windowWidth <= 2100 ? secondPosts.slice(0, 5) :
+                            secondPosts;
 
     return (
         <>
@@ -283,7 +280,7 @@ export default function PostsHome() {
             {openPosts ?
 
                 <PostsLine>
-                    <ShowMoreContainer openPosts={openPosts} onClick={() => setOpenPosts(!openPosts)}>
+                    <ShowMoreContainer openPosts={openPosts} onClick={() => setOpenPosts(prev => !prev)}>
                         <span>
                             Mostrar menos
                             <ShowMoreIcon alt="" src={LessIcon} />
@@ -293,7 +290,7 @@ export default function PostsHome() {
                 </PostsLine>
                 :
                 <PostsLine>
-                    <ShowMoreContainer openPosts={openPosts} onClick={() => setOpenPosts(!openPosts)}>
+                    <ShowMoreContainer openPosts={openPosts} onClick={() => setOpenPosts(prev => !prev)}>
                         <span>
                             Mostrar mais
                             <ShowMoreIcon alt="" src={MoreIcon} />
